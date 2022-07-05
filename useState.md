@@ -1,0 +1,1 @@
+`useState` usage is same as that of in react.
