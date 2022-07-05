@@ -1,17 +1,18 @@
-* Home
-* Installation
+* [Home](https://github.com/KiranMantha/plumejs/wiki)
+* [Installation](https://github.com/KiranMantha/plumejs/wiki/Installation)
 * Components
-  1. Basic Component
-  2. Lifecycle Hooks
-  3. Data sharing
-* Hooks
-* Services
-* Setting up Internationalization
-* Routing
-* UI Components
-* Usage in VanillaJS
+  1. [Basic Component](https://github.com/KiranMantha/plumejs/wiki/Basic-Component)
+  2. [Lifecycle Hooks](https://github.com/KiranMantha/plumejs/wiki/Lifecycle-hooks)
+  3. [Data sharing](https://github.com/KiranMantha/plumejs/wiki/Data-Sharing)
+* [Hooks](https://github.com/KiranMantha/plumejs/wiki/Hooks)
+* [Services](https://github.com/KiranMantha/plumejs/wiki/Services)
+* [Setting up Internationalization](https://github.com/KiranMantha/plumejs/wiki/Setting-up-Internationalization)
+* [Routing](https://github.com/KiranMantha/plumejs/wiki/Routing)
+* [UI Components](https://github.com/KiranMantha/plumejs/wiki/UI-Components)
+* [Unit Testing](https://github.com/KiranMantha/plumejs/wiki/Unit-testing)
+* [Usage in VanillaJS](https://github.com/KiranMantha/plumejs/wiki/Usage-in-VanillaJS)
 * Others
-  1. Partial attributes in html
+  1. [Partial attributes in html]()
 * [Example repo](https://github.com/KiranMantha/plumejs-example-repo)
 * Example templates
   1. [PlumeJS webpack template](https://github.com/KiranMantha/plumejs-webpack-template)
