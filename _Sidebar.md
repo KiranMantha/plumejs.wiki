@@ -8,7 +8,7 @@
   1. [useState](https://github.com/KiranMantha/plumejs/wiki/useState)
   2. [useFormFields](https://github.com/KiranMantha/plumejs/wiki/useFormFields)
 * [Services](https://github.com/KiranMantha/plumejs/wiki/Services)
-* [Setting up Internationalization](https://github.com/KiranMantha/plumejs/wiki/Setting-up-Internationalization)
+  1. [Setting up Internationalization](https://github.com/KiranMantha/plumejs/wiki/Setting-up-Internationalization)
 * [Routing](https://github.com/KiranMantha/plumejs/wiki/Routing)
 * [UI Components](https://github.com/KiranMantha/plumejs/wiki/UI-Components)
 * [Unit Testing](https://github.com/KiranMantha/plumejs/wiki/Unit-testing)
