@@ -1,6 +1,6 @@
 * Home
-* installation
-* Component
+* Installation
+* Components
   1. Basic Component
   2. Lifecycle Hooks
   3. Data sharing
