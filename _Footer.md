@@ -1,1 +1,1 @@
-Made with :heart: from [KiranMantha](https://github.com/KiranMantha)
+Made with :heart: by [KiranMantha](https://github.com/KiranMantha)
