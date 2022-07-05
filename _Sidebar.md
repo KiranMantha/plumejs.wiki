@@ -12,3 +12,4 @@
 * Usage in VanillaJS
 * Others
   1. Partial attributes in html
+* [Example repo](https://github.com/KiranMantha/plumejs-example-repo)
