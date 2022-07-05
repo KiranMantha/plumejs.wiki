@@ -1,5 +1,5 @@
 
-## Partial attributes
+## Partial attributes in html 
 
 Partial attributes implementation like conditional css class modification is a breeze.
 Examples:
