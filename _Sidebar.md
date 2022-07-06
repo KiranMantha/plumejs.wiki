@@ -19,3 +19,4 @@
 * Example templates
   1. [PlumeJS webpack template](https://github.com/KiranMantha/plumejs-webpack-template)
   2. [PlumeJS vite template](https://github.com/KiranMantha/plumejs-vite-template)
+* [What's next for PlumeJS?](https://github.com/KiranMantha/plumejs/wiki/What's-next%3F%3F)
