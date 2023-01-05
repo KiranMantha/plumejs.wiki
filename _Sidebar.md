@@ -16,6 +16,7 @@
 * Others
   1. [Partial attributes in html]()
 * [Example repo](https://github.com/KiranMantha/plumejs-example-repo)
+* [A basic ecommerce app built using PlumeJS](https://github.com/KiranMantha/ecommerce-plumejs)
 * Example templates
   1. [PlumeJS webpack template](https://github.com/KiranMantha/plumejs-webpack-template)
   2. [PlumeJS vite template](https://github.com/KiranMantha/plumejs-vite-template)
