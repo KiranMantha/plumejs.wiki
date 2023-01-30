@@ -8,7 +8,7 @@ import testEleStyles from './test-ele.scss';
 
 @Component({
   selector: 'test-ele',
-  styleUrl: testEleStyles,
+  styles: testEleStyles,
   root: true
 })
 class TestEle {
