@@ -69,7 +69,7 @@ import { Injectable } from './decorators';
 export class TranslationService {
   private _defaultLanguage = '';
 
-  setTranslate(i18n: Record<string, any>, lang: string) {
+  setTranslate(lang: string, i18n: Record<string, any>) {
     setTranslate(i18n, lang);
   }
 
@@ -101,8 +101,8 @@ import locale_fr from '<folder-i18n>/fr';
 })
 class AppComponent {
   constructor(translations: TranslationService) {
-    translations.setTranslate(locale_en, 'en');
-    translations.setTranslate(locale_fr, 'fr');
+    translations.setTranslate('en', locale_en);
+    translations.setTranslate('fr', locale_fr);
     translations.setDefaultLanguage('en');
   }
 }
