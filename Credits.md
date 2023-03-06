@@ -6,3 +6,4 @@
 6. proposals for <template> tag: https://github.com/whatwg/html/issues/2254
 7. styling shadow dom using parts: https://css-tricks.com/styling-in-the-shadow-dom-with-css-shadow-parts/
 8. setting jest with esm: https://gist.github.com/rstacruz/511f43265de4939f6ca729a3df7b001c
+9. intro to dual packages: https://www.sensedeep.com/blog/posts/2021/how-to-create-single-source-npm-module.html
