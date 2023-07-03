@@ -1,3 +1,4 @@
+The testing setup will be moved to [to-be published scoped package](https://github.com/KiranMantha/plumejs-testing) in future making everything independent for quick bug addressals.
 
 ## Testing Component
 ```typescript
