@@ -1,5 +1,7 @@
 The testing setup will be moved to [to-be published scoped package](https://github.com/KiranMantha/plumejs-testing) in future making everything independent for quick bug addressals.
 
+Example testing repos: [plumejs-vite-testing](https://github.com/KiranMantha/plumejs-vite-testing), [plumejs-webpack-testing](https://github.com/KiranMantha/plumejs-webpack-testing)
+
 ## Testing Component
 ```typescript
 import { TestBed, Fixture } from '@plumejs/core';
