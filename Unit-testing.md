@@ -1,73 +1,39 @@
-The testing setup will be moved to [to-be published scoped package](https://github.com/KiranMantha/plumejs-testing) in future making everything independent for quick bug addressals.
+In latest version, the testing setup is moved to [@plumejs/testing package](https://www.npmjs.com/package/@plumejs/testing). It has all the dependencies mentioned to address any hiccup in writing unit tests.
 
-Example testing repos: [plumejs-vite-testing](https://github.com/KiranMantha/plumejs-vite-testing), [plumejs-webpack-testing](https://github.com/KiranMantha/plumejs-webpack-testing)
+Example testing repos: [plumejs-vite-testing](https://github.com/KiranMantha/plumejs-vite-testing), [plumejs-webpack-testing](https://github.com/KiranMantha/plumejs-webpack-testing).
+
+The testbed is so versatile that you can either do just functional testing like how you do in angular **OR** you can do DOM testing just like react-testing-library.
+
+For DOM testing, one small difference when compared to RTL is all the `screen.` apis need to be used as `screen.getByShadowTestId` etc., because PlumeJS employes ShadowRoot for encapsulation that prevents DOM traversal. You can find more information about this at [here](https://github.com/konnorrogers/shadow-dom-testing-library)
 
 ## Testing Component
 ```typescript
-import { TestBed, Fixture } from '@plumejs/core';
+import { TestBed, Fixture, flushMicroTasks, screen, waitFor } from '@plumejs/testing';
 import { AppComponent } from 'src';
 
 describe('Plumejs Component', () => {
   let appRoot: Fixture<AppComponent>;
   let model: AppComponent;
 
-  beforeAll(async () => {
+  beforeEach(async () => {
     appRoot = await TestBed.MockComponent(AppComponent);
     model = appRoot.componentInstance;
   });
 
   it('should render h1 element', () => {
-    const h1: any = appRoot.element.querySelector('h1');
-    expect(h1.innerHTML).toBe('Hello World');
+    expect(screen.getByShadowText('Hello World')).toBeInTheDocument();
   });
 
-  it('should return "hello" on button click', () => {
-    let span = appRoot.element.querySelector('span');
-    expect(span.innerHTML).not.toContain('hello');
+  it('should display "hello" on button click', async () => {
+    expect(screen.getByShadowText('hello')).not.toBeInTheDocument(); 
     model.greet();
-    expect(span.innerHTML).toContain('hello');
+    await waitFor(flushMicroTasks());
+    expect(screen.getByShadowText('hello')).toBeInTheDocument(); 
   });
 
-  afterAll(() => {
+  afterEach(() => {
     TestBed.RemoveComponent(appRoot);
   });
 });
 ```
 
-## Testing Service
-```typescript
-class SampleService {
-  data: any = {};
-
-  callApi() {
-    return fetch('https://jsonplaceholder.typicode.com/users')
-      .then((res: any) => res.json())
-      .then((res: any) => {
-        this.data = res;
-      });
-  }
-}
-
-describe('Plumejs Service', () => {
-  let servc: SampleService;
-  let _fetch: any = fetch;
-
-  beforeAll(() => {
-    servc = new SampleService();
-  });
-
-  beforeEach(() => {
-    _fetch.resetMocks();
-  });
-
-  it('should work', async () => {
-    _fetch.mockResponseOnce(
-      JSON.stringify({
-        animals: ['cow', 'goat', 'lion']
-      })
-    );
-    await servc.callApi();
-    expect(servc.data.animals.length).toBe(3);
-  });
-});
-```
