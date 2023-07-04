@@ -13,13 +13,22 @@ import testEleStyles from './test-ele.scss';
 })
 class TestEle {
   test: string;
+  greeting: string;
 
   constructor() {
-    this.text = 'hello world!';
+    this.text = 'Hello World!';
+  }
+
+  greet() {
+    this.greeting = 'hello'
   }
 
   render() {
-    return html`<div data-testid="container">${this.text}</div>`;
+    return html`<div data-testid="container">
+       <h1>${this.text}</h1>
+       <button data-testid="btn-greet" onclick=${() => {this.greet()}}></button>
+       <div>${this.greeting}</div>
+    </div>`;
   }
 }
 ```
