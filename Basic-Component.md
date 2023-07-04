@@ -19,7 +19,7 @@ class TestEle {
   }
 
   render() {
-    return html`<div>${this.text}</div>`;
+    return html`<div data-testid="container">${this.text}</div>`;
   }
 }
 ```
