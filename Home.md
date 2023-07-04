@@ -1,4 +1,4 @@
-## Welcome to the plumejs wiki!
+## Welcome to the PlumeJS wiki!
 
 ![Logo credits to Nagendra Kumar at PublicisSapient](https://github.com/KiranMantha/plumejs/blob/master/logo.svg)
 
