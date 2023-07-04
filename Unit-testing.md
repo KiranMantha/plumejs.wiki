@@ -9,11 +9,11 @@ For DOM testing, one small difference when compared to RTL is all the `screen.` 
 ## Testing Component
 ```typescript
 import { TestBed, Fixture, flushMicroTasks, screen, waitFor } from '@plumejs/testing';
-import { AppComponent } from 'src';
+import { TestEle } from 'src';
 
 describe('Plumejs Component', () => {
-  let appRoot: Fixture<AppComponent>;
-  let model: AppComponent;
+  let appRoot: Fixture< TestEle >;
+  let model: TestEle;
 
   beforeEach(async () => {
     appRoot = await TestBed.MockComponent(AppComponent);
@@ -21,6 +21,7 @@ describe('Plumejs Component', () => {
   });
 
   it('should render h1 element', () => {
+    expect(screen.getByShadowTestId('container')).toBeInTheDocument();
     expect(screen.getByShadowText('Hello World')).toBeInTheDocument();
   });
 
