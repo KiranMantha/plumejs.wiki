@@ -8,7 +8,7 @@ For DOM testing, one small difference when compared to RTL is all the `screen.` 
 
 ## Testing Component
 ```typescript
-import { TestBed, Fixture, flushMicroTasks, screen, waitFor } from '@plumejs/testing';
+import { TestBed, Fixture, fireEvent, flushMicroTasks, screen, waitFor } from '@plumejs/testing';
 import { TestEle } from 'src';
 
 describe('Plumejs Component', () => {
@@ -26,10 +26,10 @@ describe('Plumejs Component', () => {
   });
 
   it('should display "hello" on button click', async () => {
-    expect(screen.getByShadowText('hello')).not.toBeInTheDocument(); 
-    model.greet();
+    const btn = screen.getByShadowTestId('btn-greet');
+    fireEvent.click(btn);
     await waitFor(flushMicroTasks());
-    expect(screen.getByShadowText('hello')).toBeInTheDocument(); 
+    expect(screen.getByShadowText(model.greeting)).toBeInTheDocument(); 
   });
 
   afterEach(() => {
