@@ -12,17 +12,17 @@ import { TestBed, Fixture, flushMicroTasks, screen, waitFor } from '@plumejs/tes
 import { TestEle } from 'src';
 
 describe('Plumejs Component', () => {
-  let appRoot: Fixture< TestEle >;
+  let appRoot: Fixture<TestEle>;
   let model: TestEle;
 
   beforeEach(async () => {
-    appRoot = await TestBed.MockComponent(AppComponent);
+    appRoot = await TestBed.MockComponent(TestEle);
     model = appRoot.componentInstance;
   });
 
   it('should render h1 element', () => {
     expect(screen.getByShadowTestId('container')).toBeInTheDocument();
-    expect(screen.getByShadowText('Hello World')).toBeInTheDocument();
+    expect(screen.getByShadowText('Hello World!')).toBeInTheDocument();
   });
 
   it('should display "hello" on button click', async () => {
