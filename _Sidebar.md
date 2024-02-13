@@ -4,9 +4,11 @@
   1. [Basic Component](https://github.com/KiranMantha/plumejs/wiki/Basic-Component)
   2. [Lifecycle Hooks](https://github.com/KiranMantha/plumejs/wiki/Lifecycle-hooks)
   3. [Data sharing](https://github.com/KiranMantha/plumejs/wiki/Data-Sharing)
-* Hooks
-  1. [useState](https://github.com/KiranMantha/plumejs/wiki/useState)
-  2. [useFormFields](https://github.com/KiranMantha/plumejs/wiki/useFormFields)
+* Hooks (not supported in latest version. Please check signals. This section will be removed in future.)
+  1. [useState (removed don't use)](https://github.com/KiranMantha/plumejs/wiki/useState)
+  2. [useFormFields (removed don't use)](https://github.com/KiranMantha/plumejs/wiki/useFormFields)
+* Signals
+  1. [Using signals]()
 * [Services](https://github.com/KiranMantha/plumejs/wiki/Services)
   1. [Setting up Internationalization](https://github.com/KiranMantha/plumejs/wiki/Setting-up-Internationalization)
 * [Routing](https://github.com/KiranMantha/plumejs/wiki/Routing)
