@@ -66,7 +66,7 @@ A parent component can pass data to children in two ways:
 
 ```
 
-## 2. Passing data using onbindprops
+## 2. Passing data using data-input
 
 ```typescript
 import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@plumejs/core';
@@ -99,7 +99,7 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
         <ul>${
           this.data.map((item) => {
             return html`
-              <person-list-item onbindprops=${(): InputProps<PersonListItem> => ({ person: item })} 
+              <person-list-item data-input=${{ person: item }} 
                 onpersonclick=${(e) => {
                   this.alertname(e.detail.person);
                 }}
@@ -200,3 +200,5 @@ class SampleComp {
   }
 }
 ```
+
+> NOTE: `onbindprops` is not supported. instead use `data-input` attribute to pass props to child component
