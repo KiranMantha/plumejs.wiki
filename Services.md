@@ -1,4 +1,29 @@
-Creating service is as simple as creating a component
+Creating service is as simple as creating a component. they can be defined by using `@Injectable` decorator.
+
+Injectable decorator options:
+
+<table>
+    <thead>
+        <tr>
+            <th>Option</th>
+            <th>Type</th>
+            <th>Required</th>
+            <th>Defaults</th>
+            <th>Usage</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>deps</code></td>
+            <td><code>Function[]</code></td>
+            <td>No</td>
+            <td><code>[]</code></td>
+            <td>define other services as array</td>
+        </tr>
+    </tbody>
+</table>
+
+### Example
 
 ```typescript
   import { Injectable } from '@plumejs/core';
