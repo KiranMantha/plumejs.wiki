@@ -1,6 +1,6 @@
 Creating service is as simple as creating a component. they can be defined by using `@Injectable` decorator.
 
-Injectable decorator options:
+### Injectable decorator options:
 
 <table>
     <thead>
