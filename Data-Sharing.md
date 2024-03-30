@@ -142,7 +142,8 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
     selector: 'person-details'
   })
   export class PersonDetails implements IHooks {
-    readonly ObservedProperties = <const>['userDetails'];
+    readonly observedProperties = <const>['userDetails'];
+
     userDetails: { name: string; };
 
     onPropsChanged(oldValue: any, newValue: any) {
