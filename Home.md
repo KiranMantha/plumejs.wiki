@@ -1,3 +1,5 @@
+## Welcome to PlumeJS wiki!
+
 ![Logo credits to Nagendra Kumar at PublicisSapient](https://github.com/KiranMantha/plumejs/blob/master/logo.svg)
 
 PlumeJs is a very light weight typescript framework to build spa's. It is build on more accessable web components and typescript. It comes with features like change detection during async operations, data-sharing via services and props, dependency injection.
