@@ -45,7 +45,8 @@ A parent component can pass data to children in two ways:
     selector: 'person-details'
   })
   export class PersonDetails implements IHooks {
-    readonly ObservedProperties = <const>['userDetails'];
+    readonly observedProperties = <const>['userDetails'];
+
     userDetails: { name: string; };
 
     onPropsChanged(oldValue: any, newValue: any) {
