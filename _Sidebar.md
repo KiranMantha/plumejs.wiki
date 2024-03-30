@@ -1,9 +1,10 @@
 * [Home](https://github.com/KiranMantha/plumejs/wiki)
 * [Installation](https://github.com/KiranMantha/plumejs/wiki/Installation)
 * Components
-  1. [Basic Component](https://github.com/KiranMantha/plumejs/wiki/Basic-Component)
-  2. [Lifecycle Hooks](https://github.com/KiranMantha/plumejs/wiki/Lifecycle-hooks)
-  3. [Data sharing](https://github.com/KiranMantha/plumejs/wiki/Data-Sharing)
+  1. [Component Decorator Options](https://github.com/KiranMantha/plumejs/wiki/Component-decorator-options)
+  2. [Basic Component](https://github.com/KiranMantha/plumejs/wiki/Basic-Component)
+  3. [Lifecycle Hooks](https://github.com/KiranMantha/plumejs/wiki/Lifecycle-hooks)
+  4. [Data sharing](https://github.com/KiranMantha/plumejs/wiki/Data-Sharing)
 * Hooks (not supported in latest version. Please check signals. This section will be removed in future.)
   1. [useState (removed don't use)](https://github.com/KiranMantha/plumejs/wiki/useState)
   2. [useFormFields (removed don't use)](https://github.com/KiranMantha/plumejs/wiki/useFormFields)
