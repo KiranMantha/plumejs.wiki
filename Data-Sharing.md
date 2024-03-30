@@ -45,7 +45,7 @@ A parent component can pass data to children in two ways:
     selector: 'person-details'
   })
   export class PersonDetails implements IHooks {
-    readonly observedProperties = <const>['userDetails'];
+    static observedProperties = <const>['userDetails'];
 
     userDetails: { name: string; };
 
@@ -124,7 +124,7 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
     deps: [Renderer]
   })
   class PersonListItem implements IHooks {
-    readonly ObservedProperties = <const>['person'];
+    static observedProperties = <const>['person'];
     person: string;
 
     constructor(renderer: Renderer) {}
@@ -142,7 +142,7 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
     selector: 'person-details'
   })
   export class PersonDetails implements IHooks {
-    readonly observedProperties = <const>['userDetails'];
+    static observedProperties = <const>['userDetails'];
 
     userDetails: { name: string; };
 
