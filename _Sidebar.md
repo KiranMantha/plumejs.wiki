@@ -23,5 +23,6 @@
 * Example templates
   1. [PlumeJS webpack template](https://github.com/KiranMantha/plumejs-webpack-template)
   2. [PlumeJS vite template](https://github.com/KiranMantha/plumejs-vite-template)
+* [Implementing monorepo](https://github.com/KiranMantha/plumejs/wiki/Implementing-monorepo)
 * [Implementing Micro-frontend](https://github.com/KiranMantha/plumejs/wiki/Implementing-Micro%E2%80%90frontend)
 * [Credits](https://github.com/KiranMantha/plumejs/wiki/Credits)
