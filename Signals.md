@@ -6,14 +6,36 @@ This is the main reason that PlumeJS completely removed hooks.
 
 ## Using signal in component
 
-Signals should be instantiate in `beforeMount` life-cycle hook of component and require an initial value. 
+Signals should be instantiate either when declaring a class level variable or in `constructor` of component and require an initial value. 
 
+### creating Signal at time of variable declaration
 ```typescript
 import { Component, signal, html } from '@plumejs/core';
 
 @Component()
 export class SampleComponent {
   message = signal('');
+
+  render() {
+    return html`<div>
+      ${this.message()}
+      <button onclick=${() => { this.message.set('hello world') }}>click to greet me</button>
+    </div>`
+  }
+}
+```
+
+### creating Signal in constructor
+```typescript
+import { Component, signal, Signal, html } from '@plumejs/core';
+
+@Component()
+export class SampleComponent {
+  message: Signal<string>;
+
+  constructor() {
+    this.message = signal('');
+  }
 
   render() {
     return html`<div>
