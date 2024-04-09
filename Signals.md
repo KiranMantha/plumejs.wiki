@@ -13,11 +13,7 @@ import { Component, signal, html } from '@plumejs/core';
 
 @Component()
 export class SampleComponent {
-  message;
-
-  beforeMount() {
-    this.message = signal('');
-  }
+  message = signal('');
 
   render() {
     return html`<div>
