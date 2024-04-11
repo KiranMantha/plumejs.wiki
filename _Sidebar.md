@@ -10,6 +10,7 @@
 * [Services](https://github.com/KiranMantha/plumejs/wiki/Services)
   1. [Setting up Internationalization](https://github.com/KiranMantha/plumejs/wiki/Setting-up-Internationalization)
 * [Routing](https://github.com/KiranMantha/plumejs/wiki/Routing)
+* [Forms](https://github.com/KiranMantha/plumejs/wiki/Forms)
 * [UI Components](https://github.com/KiranMantha/plumejs/wiki/UI-Components)
 * [Unit Testing](https://github.com/KiranMantha/plumejs/wiki/Unit-testing)
 * [Usage in VanillaJS](https://github.com/KiranMantha/plumejs/wiki/Usage-in-VanillaJS)
