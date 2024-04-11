@@ -17,7 +17,7 @@
 * [Unit Testing](https://github.com/KiranMantha/plumejs/wiki/Unit-testing)
 * [Usage in VanillaJS](https://github.com/KiranMantha/plumejs/wiki/Usage-in-VanillaJS)
 * Others
-  1. [Partial attributes in html]()
+  1. [Partial attributes in html](https://github.com/KiranMantha/plumejs/wiki/Partial-attributes-in-html)
   2. [Bulk attribute mapping](https://github.com/KiranMantha/plumejs/wiki/Bulk-attribute-mapping)
 * [Example repo](https://github.com/KiranMantha/plumejs-example-repo)
 * [A basic ecommerce app built using PlumeJS](https://github.com/KiranMantha/ecommerce-plumejs)
