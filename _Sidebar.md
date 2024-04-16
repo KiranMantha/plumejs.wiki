@@ -24,4 +24,5 @@
   2. [PlumeJS vite template](https://github.com/KiranMantha/plumejs-vite-template)
 * [Implementing monorepo](https://github.com/KiranMantha/plumejs/wiki/Implementing-monorepo)
 * [Implementing Micro-frontend](https://github.com/KiranMantha/plumejs/wiki/Implementing-Micro%E2%80%90frontend)
+* [Implementing using importmaps](https://github.com/KiranMantha/plumejs/wiki/Implementing-importmaps)
 * [Credits](https://github.com/KiranMantha/plumejs/wiki/Credits)
