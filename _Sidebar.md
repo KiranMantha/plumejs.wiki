@@ -17,7 +17,6 @@
 * Others
   1. [Partial attributes in html](https://github.com/KiranMantha/plumejs/wiki/Partial-attributes-in-html)
   2. [Bulk attribute mapping](https://github.com/KiranMantha/plumejs/wiki/Bulk-attribute-mapping)
-  3. [Passing sanitised html](https://github.com/KiranMantha/plumejs/wiki/Passing-sanitised-html)
 * [Example repo](https://github.com/KiranMantha/plumejs-example-repo)
 * [A basic ecommerce app built using PlumeJS](https://github.com/KiranMantha/ecommerce-plumejs)
 * Example templates
