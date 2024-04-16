@@ -1,0 +1,1 @@
+With the advent of [importmaps standard](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) using PlumeJS without any bundlers became a breeze. checkout this [repo](https://github.com/KiranMantha/plumejs-importmaps-native-federation) for example implementation.
