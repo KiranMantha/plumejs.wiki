@@ -1,5 +1,5 @@
 * [Home](https://github.com/KiranMantha/plumejs/wiki)
-* [Installation](https://github.com/KiranMantha/plumejs/wiki/Installation)
+* [Getting started](https://github.com/KiranMantha/plumejs/wiki/Getting-started)
 * Components
   1. [Component Decorator Options](https://github.com/KiranMantha/plumejs/wiki/Component-decorator-options)
   2. [Basic Component](https://github.com/KiranMantha/plumejs/wiki/Basic-Component)
