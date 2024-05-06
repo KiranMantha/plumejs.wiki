@@ -5,6 +5,7 @@
   2. [Basic Component](https://github.com/KiranMantha/plumejs/wiki/Basic-Component)
   3. [Lifecycle Hooks](https://github.com/KiranMantha/plumejs/wiki/Lifecycle-hooks)
   4. [Data sharing](https://github.com/KiranMantha/plumejs/wiki/Data-Sharing)
+  5. [**Key** attribute](https://github.com/KiranMantha/plumejs/wiki/Key-prop)
 * Signals
   1. [Using signals](https://github.com/KiranMantha/plumejs/wiki/Signals)
 * [Services](https://github.com/KiranMantha/plumejs/wiki/Services)
