@@ -48,6 +48,32 @@ export class SampleComponent {
 
 The type of message will automatically inherited from signal return type. 
 
+### Passing reducer as signal's 2nd argument
+
+Say if you want to do some calculations based on previous signal state and new signal state, then we can pass a reducer (callback) as signal's 2nd argument
+
+```typescript
+import { Component, signal, Signal, html } from '@plumejs/core';
+
+@Component()
+export class SampleComponent {
+  state = signal({message: '', isMessageUpdated: false }, (prevMessage, newMessage) => {
+    const updatedMessage = {...prevState, ...newState};
+    if(prevState.message !== newState.message) {
+      updatedMessage.isMessageUpdated = true;
+    }
+    return updatedMessage;
+  });
+
+  render() {
+    return html`<div>
+      ${this.state().message}, ${this.state().isMessageUpdated}
+      <button onclick=${() => { this.state.set({message: 'hello world'}) }}>click to greet me</button>
+    </div>`
+  }
+}
+```
+
 Best part is, if there are multiple signals and all the signals are set at 1 time, the updates are batched. means there will be only 1 re-rendering.
 
  
