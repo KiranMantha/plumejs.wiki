@@ -8,7 +8,7 @@ This is the main reason that PlumeJS completely removed hooks.
 
 Signals should be instantiate either when declaring a class level variable or in `constructor` of component and require an initial value. 
 
-### creating Signal at time of variable declaration
+### Creating Signal at time of variable declaration
 ```typescript
 import { Component, signal, html } from '@plumejs/core';
 
@@ -25,7 +25,7 @@ export class SampleComponent {
 }
 ```
 
-### creating Signal in constructor
+### Creating Signal in constructor
 ```typescript
 import { Component, signal, Signal, html } from '@plumejs/core';
 
