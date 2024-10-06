@@ -13,7 +13,7 @@ A parent component can pass data to children in two ways:
     deps: [Renderer]
   })
   class PersonsList implements IHooks {
-    data:Array<string> = [];
+    data = signal<string[]>([]);
     persondetails:{ name: string; } = { name: '' };
     personDetailsRef: ComponentRef<PersonDetails>;
 
@@ -21,7 +21,7 @@ A parent component can pass data to children in two ways:
 
     mount(){
       fetch('persons-api').then(res => res.json()).then(data => {
-        this.data = data;
+        this.data.set(data);
         this.renderer.update(); // triggers change detection and update view
       })
     }
@@ -45,19 +45,13 @@ A parent component can pass data to children in two ways:
     selector: 'person-details'
   })
   export class PersonDetails implements IHooks {
-    static observedProperties = <const>['userDetails'];
-
-    userDetails: { name: string; };
-
-    onPropsChanged(oldValue: any, newValue: any) {
-      console.log('oldvalue: ', oldValue);
-      console.log('newvalue: ', newValue);
-    }
+    @Input()
+    userDetails = signal<{ name: string; }>();
 
     render(){
-      if (this.userDetails && this.userDetails.name) {
+      if (this.userDetails() && this.userDetails().name) {
         return html`${
-          <div>${this.userdetails.name}</div>
+          <div>${this.userdetails().name}</div>
         }`
       } else {
         return html`<div></div>`
@@ -67,17 +61,17 @@ A parent component can pass data to children in two ways:
 
 ```
 
-## 2. Passing data using data-input
+## 2. Passing data using data-input, Input decorator and signal
 
 ```typescript
-import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@plumejs/core';
+import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, signal } from '@plumejs/core';
 
   @Component({
     selector: 'person-list',
     deps: [Renderer]
   })
   class PersonsList implements IHooks {
-    data:Array<string> = [];
+    data = signal<string[]>([]);
     persondetails:{ name: string; } = { name: '' };
     personDetailsRef: ComponentRef<PersonDetails>;
 
@@ -85,7 +79,7 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
 
     mount(){
       fetch('persons-api').then(res => res.json()).then(data => {
-        this.data = data;
+        this.data.set(data);
         this.renderer.update(); // triggers change detection and update view
       })
     }
@@ -98,7 +92,7 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
     render(){
       return html`<div>
         <ul>${
-          this.data.map((item) => {
+          this.data().map((item) => {
             return html`
               <person-list-item data-input=${{ person: item }} 
                 onpersonclick=${(e) => {
@@ -124,15 +118,15 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
     deps: [Renderer]
   })
   class PersonListItem implements IHooks {
-    static observedProperties = <const>['person'];
-    person: string;
+    @Input()
+    person = signal<string>();
 
     constructor(renderer: Renderer) {}
 
     render() {
       return html`
         <div onclick=${() => {
-          this.renderer.emitEvent('personclick', {name: person})
+          this.renderer.emitEvent('personclick', { name: this.person() })
         }}>${this.person}</div>
       `
     }
@@ -142,9 +136,9 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps } from '@pl
     selector: 'person-details'
   })
   export class PersonDetails implements IHooks {
-    static observedProperties = <const>['userDetails'];
 
-    userDetails: { name: string; };
+    @Input()
+    userDetails = signal<{ name: string; }>();
 
     onPropsChanged(oldValue: any, newValue: any) {
       console.log('oldvalue: ', oldValue);
