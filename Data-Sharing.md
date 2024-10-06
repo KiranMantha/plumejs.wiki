@@ -1,9 +1,6 @@
 A parent component can pass data to children in two ways:
 
-1. Read the rendered component as `ComponentRef` and call setprops. this is more helpful if component props depends on api.
-2. Use `onbindprops` event on component. this is more helpful incase of loops.
-
-## 1. Passing data using ComponentRef
+## 1. Passing data using `ComponentRef`
 
 ```typescript
   import { Component, html, ComponentRef, Renderer, IHooks } from '@plumejs/core';
@@ -61,7 +58,7 @@ A parent component can pass data to children in two ways:
 
 ```
 
-## 2. Passing data using data-input, Input decorator and signal
+## 2. Passing data using `data-input`, `Input` decorator and `signal`
 
 ```typescript
 import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, signal } from '@plumejs/core';
