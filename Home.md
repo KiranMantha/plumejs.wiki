@@ -4,8 +4,17 @@
 
 PlumeJs is a very light weight typescript framework to build spa's. It is build on more accessable web components and typescript. It comes with features like change detection during async operations, data-sharing via services and props, dependency injection.
 
-PlumeJs is a conceptual combination of angularjs and react. Just like angular one can register `Services`, `Components` and `life-cycle hooks`. It has `setProps` and `onbindprops` for passing data from one component to another and like react `update` function to update the view after modal updations, a `render` function to render the component and `useFormFields` hook to build forms.
+It has:
 
-PlumeJs has very few syntaxes enabling faster learning curve.
+- `@Component()` to define components
+- `@Input()` to define component inputs for data sharing
+- `Renderer` to emit data from components
+- `signal` for reactive information
+- `@Injectable()` to define services 
+- `Router` to build SPAs
+- `FormBuilder` to build forms
+- `TestBed` for unit testing
+
+The ideology behind this framework is to use **webcomponents** for building web apps. This framework adds reactivity to webcomponents without enforcing complex binding syntaxes. It don't use any complex terminologies that pollutes html for data / event bindings. It makes use of string interpolation to render html. Thus finally the output is a beginner friendly framework that has very few syntaxes which rather say rules to create applications.
 
 Let's see what it holds in-depth..
