@@ -3,7 +3,7 @@ A parent component can pass data to children in two ways:
 ## 1. Passing data using `ComponentRef`
 
 ```typescript
-  import { Component, html, ComponentRef, Renderer, IHooks } from '@plumejs/core';
+  import { Component, html, ComponentRef, IHooks, signal } from '@plumejs/core';
 
   @Component({
     selector: 'person-list',
@@ -19,7 +19,6 @@ A parent component can pass data to children in two ways:
     mount(){
       fetch('persons-api').then(res => res.json()).then(data => {
         this.data.set(data);
-        this.renderer.update(); // triggers change detection and update view
       })
     }
 
@@ -31,7 +30,7 @@ A parent component can pass data to children in two ways:
     render(){
       return html`<div>
         <ul>${
-          this.data.map((item:string) => html`<li onclick=${()=>{ this.alertname(item); }}>${item}</li>`)
+          this.data().map((item:string) => html`<li onclick=${()=>{ this.alertname(item); }}>${item}</li>`)
         }</ul>
         <person-details ref=${(node) => { this.personDetailsRef = node; }}></person-details>
       </div>`
@@ -61,7 +60,7 @@ A parent component can pass data to children in two ways:
 ## 2. Passing data using `data-input`, `Input` decorator and `signal`
 
 ```typescript
-import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, signal } from '@plumejs/core';
+import { Component, html, ComponentRef, IHooks, InputProps, Input, signal } from '@plumejs/core';
 
   @Component({
     selector: 'person-list',
@@ -69,21 +68,16 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, sig
   })
   class PersonsList implements IHooks {
     data = signal<string[]>([]);
-    persondetails:{ name: string; } = { name: '' };
-    personDetailsRef: ComponentRef<PersonDetails>;
-
-    constructor(private renderer: Renderer){}
+    selectedPersonDetails = signal<{ name: string; }>({ name: '' });
 
     mount(){
       fetch('persons-api').then(res => res.json()).then(data => {
         this.data.set(data);
-        this.renderer.update(); // triggers change detection and update view
       })
     }
 
     alertName(name:string){
-      this.persondetails.name = name;
-      this.personDetailsRef.setProps({ userdetails: this.persondetails }); // update the child component
+      this.selectedPersonDetails.set({name});
     }
 
     render(){
@@ -100,7 +94,7 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, sig
             `
           })
         }</ul>
-        <person-details ref=${(node) => { this.personDetailsRef = node; }}></person-details>
+        <person-details data-input=${{ userDetails: this.selectedPersonDetails() }}></person-details>
       </div>`
     }
   }
@@ -143,9 +137,9 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, sig
     }
 
     render(){
-      if (this.userDetails && this.userDetails.name) {
+      if (this.userDetails() && this.userDetails().name) {
         return html`${
-          <div>${this.userdetails.name}</div>
+          <div>${this.userdetails().name}</div>
         }`
       } else {
         return html`<div></div>`
