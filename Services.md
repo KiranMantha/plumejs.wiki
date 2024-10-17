@@ -44,7 +44,7 @@ Creating service is as simple as creating a component. they can be defined by us
   }
 
   // in component
-  import { Component, IHooks, Renderer } from '@plumejs/core';
+  import { Component, IHooks, signal } from '@plumejs/core';
 
   @Component({
     selector: 'test-ele',
@@ -52,7 +52,7 @@ Creating service is as simple as creating a component. they can be defined by us
   })
   class TestEle implementing IHooks {
     test:string;
-    data:Array<string> = [];
+    data = signal<Array<string>>([]);
 
     constructor(private personSrvc:PersonService, private renderer: Renderer){
       this.text = 'hello world!'
@@ -60,7 +60,7 @@ Creating service is as simple as creating a component. they can be defined by us
 
     mount(){
       this.personSrvc.getPersons().then(data => {
-        this.data = data;
+        this.data.set(data);
         this.renderer.update(); // triggers change detection and update view
       })
     }
