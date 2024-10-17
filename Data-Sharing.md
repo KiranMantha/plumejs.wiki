@@ -153,6 +153,8 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, sig
     }
   }
 ```
+> [!NOTE]
+> `onbindprops` is not supported. instead use `data-input` attribute to pass props to child component.
 
-> NOTE: `onbindprops` is not supported. instead use `data-input` attribute to pass props to child component.
-> NOTE: when using `@Input()` decorator don't forget to assign a signal to that decorated class property.
+> [!NOTE]
+> when using `@Input()` decorator don't forget to assign a `signal` to that decorated class property.
