@@ -5,23 +5,19 @@
 It is used to perform model data initialization as follows:
 
 ```typescript
-import { Component, html, IHooks, Renderer } from '@plumejs/core';
+import { Component, html, signal, IHooks } from '@plumejs/core';
 
 @Component({
-  selector: 'person-list',
-  deps: [Renderer] // Renderer service is required to reflect changes in UI
+  selector: 'person-list'
 })
 class PersonsList implements IHooks {
-  data: Array<string> = [];
-
-  constructor(private renderer: Renderer) {}
+  data = signal<Array<string>>([]);
 
   mount() {
     fetch('persons-api')
       .then((res) => res.json())
       .then((data) => {
-        this.data = data;
-        this.renderer.update(); // triggers change detection and update view
+        this.data.set(data);
       });
   }
 
@@ -32,7 +28,7 @@ class PersonsList implements IHooks {
   render() {
     return html`<div>
       <ul>
-        ${this.data.map(
+        ${this.data().map(
           (item: string) =>
             html`<li
               onclick=${() => {
@@ -53,25 +49,21 @@ class PersonsList implements IHooks {
 It is used to execute any pendending subscriptions as follows:
 
 ```typescript
-import { Component, html, IHooks } from '@plumejs/core';
+import { Component, html, signal, IHooks } from '@plumejs/core';
 import { from, Observable } from 'rxjs';
 
 @Component({
-  selector: 'person-list',
-  deps: [Renderer]
+  selector: 'person-list'
 })
 class PersonsList implements IHooks {
-  data: Array<string> = [];
+  data = signal<Array<string>>([]);
   mySubscription: Observable;
-
-  constructor(private renderer: Renderer) {}
 
   mount() {
     this.mySubscription = from(fetch('persons-api').then((res) => res.json()));
 
     this.mySubscription.subscribe((data) => {
-      this.data = data;
-      this.renderer.update(); // triggers change detection and update view
+      this.data.set(data);
     });
   }
 
@@ -86,7 +78,7 @@ class PersonsList implements IHooks {
   render() {
     return html`<div>
       <ul>
-        ${this.data.map(
+        ${this.data().map(
           (item: string) =>
             html`<li
               onclick=${() => {
@@ -107,7 +99,7 @@ class PersonsList implements IHooks {
 It is called when ever the parent component called `setProps` on child component.
 
 ```typescript
-import { Component, html, ComponentRef, IHooks } from '@plumejs/core';
+import { Component, html, ComponentRef, IHooks, Input } from '@plumejs/core';
 
 @Component({
   selector: 'app-root'
@@ -134,9 +126,9 @@ class App {
   selector: 'person-list'
 })
 class PersonsList implements IHooks {
-  readonly ObservedProperties = <const>['personsData'];
 
-  personsData: IPersonsData;
+  @Input() 
+  personsData = signal<IPersonsData>([]);
 
   onPropsChanged(oldValue: IPersonsData, newValue: IPersonsData) {
     // do your operation here.
