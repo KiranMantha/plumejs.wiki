@@ -12,7 +12,9 @@ Signals should be instantiate either when declaring a class level variable or in
 ```typescript
 import { Component, signal, html } from '@plumejs/core';
 
-@Component()
+@Component({
+  selector: 'app-sample-component'
+})
 export class SampleComponent {
   message = signal('');
 
@@ -75,5 +77,7 @@ export class SampleComponent {
 ```
 
 Best part is, if there are multiple signals and all the signals are set at 1 time, the updates are batched. means there will be only 1 re-rendering.
+
+Signals can only be used in components or library that is used in a component. They cannot be used in services.
 
  
