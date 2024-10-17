@@ -154,44 +154,5 @@ import { Component, html, ComponentRef, Renderer, IHooks, InputProps, Input, sig
   }
 ```
 
-`UseRef` is deprecated. instead follow:
-
-```typescript
-import { Component } from '@plumejs/core';
-
-@Component({
-  selector: 'sample-comp'
-})
-class SampleComp {
-  inputField: Ref<HTMLElement> = useRef(null); // deprecated
-  inputField: HTMLElement;
-
-  getRef() {
-    console.log(this.inputField);
-  }
-
-  render() {
-    return html`
-      <div>
-        <input type="text" ref=${this.inputField} /> // don't use this way
-        <input
-          type="text"
-          ref=${(node) => {
-            this.inputField = node;
-          }}
-        />
-        // use ref like this
-        <button
-          onclick=${() => {
-            this.getRef();
-          }}
-        >
-          click
-        </button>
-      </div>
-    `;
-  }
-}
-```
-
-> NOTE: `onbindprops` is not supported. instead use `data-input` attribute to pass props to child component
+> NOTE: `onbindprops` is not supported. instead use `data-input` attribute to pass props to child component.
+> NOTE: when using `@Input()` decorator don't forget to assign a signal to that decorated class property.
