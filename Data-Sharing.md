@@ -6,15 +6,12 @@ A parent component can pass data to children in two ways:
   import { Component, html, ComponentRef, IHooks, signal } from '@plumejs/core';
 
   @Component({
-    selector: 'person-list',
-    deps: [Renderer]
+    selector: 'person-list'
   })
   class PersonsList implements IHooks {
     data = signal<string[]>([]);
-    persondetails:{ name: string; } = { name: '' };
+    selectedPersonDetails:{ name: string; } = { name: '' };
     personDetailsRef: ComponentRef<PersonDetails>;
-
-    constructor(private renderer: Renderer){}
 
     mount(){
       fetch('persons-api').then(res => res.json()).then(data => {
@@ -23,8 +20,8 @@ A parent component can pass data to children in two ways:
     }
 
     alertName(name:string){
-      this.persondetails.name = name;
-      this.personDetailsRef.setProps({ userdetails: this.persondetails }); // update the child component
+      this.selectedPersonDetails.name = name;
+      this.personDetailsRef.setProps({ userdetails: this.selectedPersonDetails }); // update the child component
     }
 
     render(){
@@ -63,8 +60,7 @@ A parent component can pass data to children in two ways:
 import { Component, html, ComponentRef, IHooks, InputProps, Input, signal } from '@plumejs/core';
 
   @Component({
-    selector: 'person-list',
-    deps: [Renderer]
+    selector: 'person-list'
   })
   class PersonsList implements IHooks {
     data = signal<string[]>([]);
