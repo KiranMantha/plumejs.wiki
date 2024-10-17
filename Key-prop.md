@@ -14,7 +14,7 @@ class SampleComponent {
 
   render() {
     return html`
-      ${data.map((v) => {
+      ${this.data.map((v) => {
         return html`<div key=${v}>
          ${v}
         </div>`
