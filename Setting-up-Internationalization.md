@@ -120,7 +120,8 @@ class AppComponent {
 <div>${ 'html-translation'.translate() }</div>
 ```
 
-> :warning: using translations via innerHTML will not work. `<div innerHTML=${ 'html-translation'.translate() }></div>` won't work properly.
+> [!WARNING]  
+> using translations via innerHTML will not work. `<div innerHTML=${ 'html-translation'.translate() }></div>` won't work properly.
 
 For normal text translations:
 
