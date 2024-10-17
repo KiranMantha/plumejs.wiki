@@ -1,9 +1,9 @@
 Creating component is a non-hectic task.
 
-1. import `Component, html` functions and create component as follows
+1. import `Component, html, signal` functions and create component as follows
 
 ```typescript
-import { Component, html } from '@plumejs/core';
+import { Component, html, signal } from '@plumejs/core';
 import testEleStyles from './test-ele.scss';
 
 @Component({
@@ -13,21 +13,21 @@ import testEleStyles from './test-ele.scss';
 })
 class TestEle {
   test: string;
-  greeting: string;
+  greeting = signal<string>();
 
   constructor() {
     this.text = 'Hello World!';
   }
 
   greet() {
-    this.greeting = 'hello'
+    this.greeting.set('hello');
   }
 
   render() {
     return html`<div data-testid="container">
        <h1>${this.text}</h1>
-       <button data-testid="btn-greet" onclick=${() => {this.greet()}}></button>
-       <div>${this.greeting}</div>
+       <button data-testid="btn-greet" onclick=${() => { this.greet(); }}></button>
+       <div>${this.greeting()}</div>
     </div>`;
   }
 }
