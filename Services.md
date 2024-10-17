@@ -48,20 +48,19 @@ Creating service is as simple as creating a component. they can be defined by us
 
   @Component({
     selector: 'test-ele',
-    deps: [PersonService, Renderer]
+    deps: [PersonService]
   })
   class TestEle implementing IHooks {
     test:string;
     data = signal<Array<string>>([]);
 
-    constructor(private personSrvc:PersonService, private renderer: Renderer){
+    constructor(private personSrvc:PersonService){
       this.text = 'hello world!'
     }
 
     mount(){
       this.personSrvc.getPersons().then(data => {
         this.data.set(data);
-        this.renderer.update(); // triggers change detection and update view
       })
     }
 
