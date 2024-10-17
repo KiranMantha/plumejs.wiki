@@ -33,6 +33,7 @@ class TestEle {
 }
 ```
 
->:warning: Through out the entire application there will be only one root component. Adding more than one root component will not render the page and throw duplicate root component error.
+> [!WARNING] 
+> Through out the entire application there will be only one root component. Adding more than one root component will not render the page and throw duplicate root component error.
 
 For styling one can use css or scss formats. but scss is the most preferred one. By default all plumejs components are render as block elements. They internally have `:host { display: block; }` property.
