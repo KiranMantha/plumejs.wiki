@@ -19,14 +19,14 @@ class TestEle {
     this.text = 'Hello World!';
   }
 
-  greet() {
+  greet = () => {
     this.greeting.set('hello');
   }
 
   render() {
     return html`<div data-testid="container">
        <h1>${this.text}</h1>
-       <button data-testid="btn-greet" onclick=${() => { this.greet(); }}></button>
+       <button data-testid="btn-greet" onclick=${this.greet}></button>
        <div>${this.greeting()}</div>
     </div>`;
   }
